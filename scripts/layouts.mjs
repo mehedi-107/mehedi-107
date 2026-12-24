@@ -3,10 +3,13 @@
 // GitHub's README column is about 847 px wide on a desktop and narrower on
 // smaller windows. Each grid is drawn for one range of widths, and every card
 // is shown as a share of the column, so a row always fills it exactly.
+import { profiles, projects } from './content.mjs';
+
 export const GAP = 10;
 
-const four = [['hystart', 1], ['compiler', 1], ['xv6', 1], ['agrisense', 1]];
-const three = [['linkedin', 1], ['scholar', 1], ['codeforces', 1]];
+// These two rows follow the order in content.mjs.
+const four = projects.map(({ id }) => [id, 1]);
+const three = profiles.map(({ id }) => [id, 1]);
 
 // [card, columns it covers]
 const sideBySide = [

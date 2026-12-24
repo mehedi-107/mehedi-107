@@ -48,12 +48,12 @@ export const research = {
   ],
 };
 
-// Four small cards.
+// Four small cards, shown in this order.
 export const projects = [
+  { id: 'agrisense', kind: 'Hackathon', title: 'IrisOut AgriSense', text: 'Crop-planning agent with live weather and retrieval.', url: repo('IrisOut_AgriSense') },
   { id: 'hystart', kind: 'Networks', title: 'HyStart++ in ns-3', text: 'RFC 9406 slow-start exit for TCP CUBIC and NewReno.', url: repo('ns-3-computer-network-project') },
   { id: 'compiler', kind: 'Systems', title: 'C-Subset Compiler', text: 'Flex and ANTLR4 to x86-16, with a peephole pass.', url: repo('cse-310-compiler-sessional') },
   { id: 'xv6', kind: 'Systems', title: 'xv6 Extensions', text: 'Syscall history, tickets and an MLFQ scheduler.', url: repo('cse-314-operating-system') },
-  { id: 'agrisense', kind: 'Hackathon', title: 'IrisOut AgriSense', text: 'Crop-planning agent with live weather and retrieval.', url: repo('IrisOut_AgriSense') },
 ];
 
 export const openSource = {
