@@ -1,13 +1,13 @@
 {
   "name": "mehedi-107",
   "private": true,
-  "description": "Source for the github.com/mehedi-107 profile README and its SVG artwork.",
+  "description": "Source for the github.com/mehedi-107 profile: a bento grid of SVG cards.",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs"
   },
   "devDependencies": {
-    "jetbrains-mono": "^1.0.6",
-    "subset-font": "^2.9.0"
+    "@fontsource/geist-sans": "^5.3.1",
+    "fontkit": "^3.1.1"
   }
 }

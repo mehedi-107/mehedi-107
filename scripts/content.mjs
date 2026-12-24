@@ -1,128 +1,85 @@
-// Every word on the profile lives here. Edit, then run `npm run build`.
-// Colors are terminal color names from scripts/theme.mjs.
+// Everything the profile says. Edit this file, then run `npm run build`.
 
-export const profile = {
+const repo = (name) => `https://github.com/mehedi-107/${name}`;
+const linkedin = 'https://www.linkedin.com/in/md-mehedi-hasan-369581281';
+const codeforces = 'https://codeforces.com/profile/mEHEDI-hASAN';
+const repositories = 'https://github.com/mehedi-107?tab=repositories';
+
+// Where GitHub serves the pictures from.
+export const assets = 'https://github.com/mehedi-107/mehedi-107/raw/main/assets';
+
+export const intro = {
+  url: repositories,
+  hello: "Hi, I'm Mehedi.",
   name: 'Md. Mehedi Hasan',
-  user: 'mehedi',
-  host: 'buet',
-  school: 'BUET CSE',
-  focus: 'systems, networks, applied AI',
-  motto: 'chasing the escaping sun',
-  repositories: 'https://github.com/mehedi-107?tab=repositories',
-  // Absolute URLs: GitHub resolves these reliably inside <picture> sources.
-  assetBase: 'https://github.com/mehedi-107/mehedi-107/raw/main/assets/',
+  line: 'CSE undergraduate at BUET, working on systems, networks and applied AI.',
 };
 
-// `fetch` output, beside the MH logo.
-export const fetchInfo = [
-  ['role', 'CSE undergraduate @ BUET'],
-  ['focus', 'systems · networks · applied AI'],
-  ['langs', 'C++ · C · Python · TypeScript · Java · SQL'],
-  ['stack', 'ns-3 · xv6 · NestJS · React · Docker'],
-  ['awards', '2 hackathon podiums'],
-  ['motto', 'chasing the escaping sun'],
-];
+export const now = {
+  url: 'https://github.com/msbsurfi/avro-linux',
+  rows: [
+    { icon: 'flask-conical', head: 'Thesis', text: ', in progress: drift-aware intrusion detection for 5G and beyond mobile networks' },
+    { icon: 'git-pull-request', head: 'Open source', text: ': shipped Avro Linux (Remastered) v1.3.1, Oct 2026' },
+  ],
+};
 
-// `ls -l ~/projects`: one clickable row each. Keep `about` within 50 characters.
-export const projects = [
-  {
-    id: 'hystart',
-    name: 'hystart-pp',
-    lang: 'C++',
-    about: 'RFC 9406 slow-start exit for CUBIC and NewReno',
-    title: 'HyStart++ in ns-3',
-    href: 'https://github.com/mehedi-107/ns-3-computer-network-project',
-  },
-  {
-    id: 'agrisense',
-    name: 'agrisense',
-    lang: 'Python',
-    about: 'farmer-first planning agent: weather + retrieval',
-    title: 'IrisOut AgriSense',
-    href: 'https://github.com/mehedi-107/IrisOut_AgriSense',
-  },
-  {
-    id: 'compiler',
-    name: 'c-compiler',
-    lang: 'C++',
-    about: 'flex → antlr4 → x86-16, with a peephole pass',
-    title: 'Compiler for a subset of C',
-    href: 'https://github.com/mehedi-107/cse-310-compiler-sessional',
-  },
-  {
-    id: 'xv6',
-    name: 'xv6-mlfq',
-    lang: 'C',
-    about: 'syscall history, tickets and an MLFQ scheduler',
-    title: 'xv6, scheduling and IPC',
-    href: 'https://github.com/mehedi-107/cse-314-operating-system',
-  },
-  {
-    id: 'commerce',
-    name: 'commerce',
-    lang: 'TS',
-    about: 'React storefront on a NestJS + MongoDB API',
-    title: 'Full-stack commerce',
-    href: 'https://github.com/mehedi-107/cse-326-amazon-frontend',
-  },
-  {
-    id: 'coursework',
-    name: 'coursework',
-    lang: 'md',
-    about: 'every BUET CSE project, indexed by term',
-    title: 'Academic Works',
-    href: 'https://github.com/mehedi-107/Academic-Works',
-  },
-];
+export const awards = {
+  url: linkedin,
+  first: { place: 'Champion', event: 'AI Engineering Hackathon 2025', by: 'Poridhi.io × Brain Station 23 · Apr 2025' },
+  others: [
+    { place: '2nd place', event: 'Multi-task track, ABAW-11', year: '2026' },
+    { place: '7th place', event: 'LoViF image compression', year: '2026' },
+    { place: '2nd runner-up', event: 'Microservices & DevOps', year: '2024' },
+  ],
+};
 
-// `cat awards.log`
-export const awards = [
-  {
-    id: 'poridhi',
-    date: '2025-04-26',
-    place: 'FIRST PRIZE',
-    color: 'green',
-    event: 'AI Engineering Hackathon',
-    org: 'Poridhi.io × Brain Station 23',
-  },
-  {
-    id: 'bcf',
-    date: '2024',
-    place: '2ND RUNNER-UP',
-    color: 'yellow',
-    event: 'Microservice & DevOps Hackathon',
-    org: 'BUET CSE Fest 2024',
-    href: 'https://github.com/mehedi-107/bcf2024',
-  },
-];
-
-// `cat ~/.config/stack.toml`
-export const stack = [
-  ['languages', ['C++', 'C', 'Python', 'TypeScript', 'JavaScript', 'Java', 'SQL', 'Bash']],
-  ['systems', ['ns-3', 'xv6', 'pthreads', 'Flex', 'ANTLR4', 'x86-16']],
-  ['web', ['React', 'Vite', 'Tailwind', 'NestJS', 'Express', 'Swagger']],
-  ['data', ['MongoDB', 'PostgreSQL', 'Chroma']],
-  ['ai', ['embeddings', 'A*', 'minimax', 'decision trees', 'GRASP']],
-  ['platform', ['Docker', 'GitHub Actions', 'Vercel', 'Linux', 'Git']],
-];
-
-// `cat links.txt`: one clickable row per link.
-export const links = {
-  command: 'cat links.txt',
-  items: [
+export const research = {
+  url: 'https://arxiv.org/abs/2607.16546',
+  papers: [
     {
-      id: 'linkedin',
-      label: 'linkedin',
-      shown: 'linkedin.com/in/md-mehedi-hasan-369581281',
-      hint: 'say hello',
-      href: 'https://www.linkedin.com/in/md-mehedi-hasan-369581281',
+      title: 'AffectFuse: Cross-Task Feature Fusion with Temporal Modeling for Multi-Task Affective Behavior Analysis',
+      where: 'arXiv:2607.16546 · 2026',
+      award: '2nd place, ABAW-11',
     },
     {
-      id: 'scholar',
-      label: 'scholar',
-      shown: 'scholar.google.com/citations?user=wuuYLMEAAAAJ',
-      hint: 'publications',
-      href: 'https://scholar.google.com/citations?user=wuuYLMEAAAAJ',
+      title: 'LoViF 2026 Challenge on Ultra-Low Bitrate Image Compression',
+      where: '2nd LoViF Workshop @ ECCV 2026 · team ranked 7th',
     },
   ],
 };
+
+// Four small cards.
+export const projects = [
+  { id: 'hystart', kind: 'Networks', title: 'HyStart++ in ns-3', text: 'RFC 9406 slow-start exit for TCP CUBIC and NewReno.', url: repo('ns-3-computer-network-project') },
+  { id: 'compiler', kind: 'Systems', title: 'C-Subset Compiler', text: 'Flex and ANTLR4 to x86-16, with a peephole pass.', url: repo('cse-310-compiler-sessional') },
+  { id: 'xv6', kind: 'Systems', title: 'xv6 Extensions', text: 'Syscall history, tickets and an MLFQ scheduler.', url: repo('cse-314-operating-system') },
+  { id: 'agrisense', kind: 'Hackathon', title: 'IrisOut AgriSense', text: 'Crop-planning agent with live weather and retrieval.', url: repo('IrisOut_AgriSense') },
+];
+
+export const openSource = {
+  url: 'https://github.com/eclipse-theia/theia/pulls?q=is%3Apr+author%3Amehedi-107+is%3Amerged',
+  theia: {
+    name: 'Eclipse Theia',
+    text: '3 merged pull requests',
+    latest: [
+      { number: '#18358', title: 'Default build task in launch configs' },
+      { number: '#17917', title: 'Keep task input prompts open' },
+    ],
+  },
+  avro: { name: 'Avro Linux', text: 'Bangla typing for Debian and Ubuntu' },
+};
+
+// The rating history is in data/codeforces.json.
+export const rating = { url: codeforces, rank: 'Specialist' };
+
+export const code = {
+  url: repositories,
+  title: 'All my code',
+  text: 'Compilers, kernels, networks, ML and web',
+};
+
+export const profiles = [
+  { id: 'linkedin', name: 'LinkedIn', shown: 'md-mehedi-hasan', url: linkedin },
+  { id: 'scholar', name: 'Google Scholar', short: 'Scholar', shown: 'Publications', url: 'https://scholar.google.com/citations?user=wuuYLMEAAAAJ' },
+  { id: 'codeforces', name: 'Codeforces', shown: 'mEHEDI-hASAN', url: codeforces },
+];
