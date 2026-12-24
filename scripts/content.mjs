@@ -5,6 +5,9 @@ const linkedin = 'https://www.linkedin.com/in/md-mehedi-hasan-369581281';
 const codeforces = 'https://codeforces.com/profile/mEHEDI-hASAN';
 const repositories = 'https://github.com/mehedi-107?tab=repositories';
 
+// Codeforces is off for now. `true` brings back its rating card and its link.
+const showCodeforces = false;
+
 // Where GitHub serves the pictures from.
 export const assets = 'https://github.com/mehedi-107/mehedi-107/raw/main/assets';
 
@@ -70,7 +73,7 @@ export const openSource = {
 };
 
 // The rating history is in data/codeforces.json.
-export const rating = { url: codeforces, rank: 'Specialist' };
+export const rating = showCodeforces && { url: codeforces, rank: 'Specialist' };
 
 export const code = {
   url: repositories,
@@ -81,5 +84,5 @@ export const code = {
 export const profiles = [
   { id: 'linkedin', name: 'LinkedIn', shown: 'md-mehedi-hasan', url: linkedin },
   { id: 'scholar', name: 'Google Scholar', short: 'Scholar', shown: 'Publications', url: 'https://scholar.google.com/citations?user=wuuYLMEAAAAJ' },
-  { id: 'codeforces', name: 'Codeforces', shown: 'mEHEDI-hASAN', url: codeforces },
-];
+  showCodeforces && { id: 'codeforces', name: 'Codeforces', shown: 'mEHEDI-hASAN', url: codeforces },
+].filter(Boolean);

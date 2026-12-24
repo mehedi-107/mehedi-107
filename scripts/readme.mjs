@@ -1,4 +1,4 @@
-// README.md: fourteen linked pictures that wrap into the grid of layouts.mjs.
+// README.md: linked pictures that wrap into the grid of layouts.mjs.
 import { assets } from './content.mjs';
 import { layouts, place } from './layouts.mjs';
 

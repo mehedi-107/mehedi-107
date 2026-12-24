@@ -1,4 +1,4 @@
-// The fourteen cards. Each one is a function of its width, and of its row's
+// The cards. Each one is a function of its width, and of its row's
 // height when that is known, so the same card fits a phone and a desktop.
 import fs from 'node:fs';
 import * as c from './content.mjs';
@@ -87,12 +87,13 @@ const project = (p) => (w, height) => {
 function oss(w, height) {
   const card = new Card(w, 22, { height }).label('Open source', { icon: 'git-pull-request' });
   const { theia, avro } = c.openSource;
-  const named = (item) => {
+  const named = (item, x = card.pad) => {
     const name = { text: `${item.name}  `, weight: 600 }, about = { text: item.text, colour: 'mute' };
-    const fits = measure(name.text, 13.8, 600) + measure(about.text, 13.8, 400) <= card.inner;
-    for (const line of fits ? [[name, about]] : [[name], [about]]) card.text(line, { size: 13.8 });
+    const fits = measure(name.text, 13.8, 600) + measure(about.text, 13.8, 400) <= card.right - x;
+    for (const line of fits ? [[name, about]] : [[name], [about]]) card.text(line, { size: 13.8, x });
   };
   const merged = (x) => card.chip('merged', { x, colour: 'purple', back: 'lilac' });
+  const top = card.y;
   named(theia);
   card.y += 5;
   if (w > 360) {
@@ -112,6 +113,15 @@ function oss(w, height) {
       x += measure(pr.number, 12.8, 600) + 14;
     }
     card.y += 29;
+  }
+  if (w > 560) {
+    // Room for two columns: Avro Linux stands beside the pull requests.
+    const bottom = card.y, x = card.right - 173;
+    card.add(`<path ${paint('stroke', 'line')} d="M${n(x - 24)} ${n(top + 3)}V${n(bottom - 4)}"/>`);
+    card.y = top;
+    named(avro, x);
+    card.y = Math.max(card.y, bottom);
+    return card;
   }
   card.y += 5;
   named(avro);
@@ -176,7 +186,7 @@ export const cards = {
     url: c.openSource.url,
     alt: list('Open source', `${c.openSource.theia.name}, ${c.openSource.theia.text}, latest ${c.openSource.theia.latest.map((p) => `${p.number} ${p.title}`).join(' and ')}`, `${c.openSource.avro.name}, ${c.openSource.avro.text}`),
   },
-  rating: { draw: rating, url: c.rating.url, alt: `Codeforces: max rating ${best}, ${c.rating.rank}, ${ratings.length} rated contests.` },
+  ...(c.rating && { rating: { draw: rating, url: c.rating.url, alt: `Codeforces: max rating ${best}, ${c.rating.rank}, ${ratings.length} rated contests.` } }),
   code: { draw: code, url: c.code.url, alt: `${c.code.title}. ${c.code.text}. Browse all repositories.` },
   ...Object.fromEntries(c.profiles.map((p) => [p.id, { draw: profile(p), url: p.url, alt: `${p.name}: ${p.shown}` }])),
 };

@@ -1,34 +1,36 @@
-// Four grids for the same fourteen cards, in the same order.
+// Four grids for the same cards, in the same order.
 //
 // GitHub's README column is about 847 px wide on a desktop and narrower on
 // smaller windows. Each grid is drawn for one range of widths, and every card
 // is shown as a share of the column, so a row always fills it exactly.
-import { profiles, projects } from './content.mjs';
+import { profiles, projects, rating } from './content.mjs';
 
 export const GAP = 10;
 
-// These two rows follow the order in content.mjs.
-const four = projects.map(({ id }) => [id, 1]);
-const three = profiles.map(({ id }) => [id, 1]);
+// The projects and the links follow the order in content.mjs. The rating card
+// is optional: without it, the open source card takes its place.
+const work = projects.map(({ id }) => [id, 1]);
+const links = profiles.map(({ id }) => [id, 1]);
+const score = rating ? [['rating', 1]] : [];
 
 // [card, columns it covers]
 const sideBySide = [
   [['intro', 2], ['now', 2]],
   [['awards', 2], ['research', 2]],
-  four,
-  [['oss', 2], ['rating', 1], ['code', 1]],
-  three,
+  work,
+  [['oss', 3 - score.length], ...score, ['code', 1]],
+  links,
 ];
 const stacked = [
   [['intro', 1]],
   [['now', 1]],
   [['awards', 1]],
   [['research', 1]],
-  four.slice(0, 2),
-  four.slice(2),
+  work.slice(0, 2),
+  work.slice(2),
   [['oss', 1]],
-  [['rating', 1], ['code', 1]],
-  three,
+  [...score, ['code', 1]],
+  links,
 ];
 
 // The first `media` that fits the window wins. Desktop is what is left.
